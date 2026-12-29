@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Agente padrão ao iniciar uma sessão
+  "default_agent": "plan",
+  // Modelo padrão da sessão
+  "model": "opencode/big-pickle",
+  "agents": {
+    "plan": {
+      "model": "opencode/big-pickle",
+    },
+    "build": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+    },
+  },
+}
