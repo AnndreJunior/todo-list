@@ -1,0 +1,45 @@
+# Todo List + Pomodoro
+
+Aplicação de lista de tarefas com timer Pomodoro inspirado no Pomofocus. Usuários podem usar sem conta (dados apenas no `localStorage` do navegador) ou criar uma conta para persistir tarefas e configurações no PostgreSQL. Ao autenticar, os dados locais do visitante são migrados para a conta.
+
+## Tecnologias
+
+- **Monorepo**: pnpm + Turborepo
+- **Web**: React, TypeScript, Vite, Tailwind CSS, React Hook Form, Zod, `fetch` nativo
+- **API**: Fastify, TypeScript, PostgreSQL, Drizzle ORM, Zod, `fastify-type-provider-zod`, Swagger
+- **Compartilhado**: `packages/schemas` (Zod) e `packages/tsconfig`
+
+## Status
+
+Repositório em fase inicial de documentação. O código será adicionado nas próximas tarefas (bootstrap do monorepo, API e web). Os comandos de execução abaixo são previstos.
+
+## Como executar
+
+```sh
+# 1. Subir o PostgreSQL local
+docker compose up -d
+
+# 2. Instalar dependências
+pnpm install
+
+# 3. Rodar migrations da API
+pnpm --filter api db:migrate
+
+# 4. Rodar web e API em desenvolvimento
+pnpm dev
+```
+
+A UI ficará disponível no endereço informado pelo Vite e a API conforme `VITE_API_URL`/porta configurada. Consulte `docs/` para detalhes.
+
+## Documentação
+
+- [Arquitetura](docs/architecture.md)
+- [Modelo de dados](docs/data-model.md)
+- [Regras de negócio](docs/regras-de-negocio.md)
+- [Estilo de código](docs/code-style.md)
+- [API](docs/api.md)
+- [Divisão de tarefas](docs/tarefas.md)
+
+## Idioma
+
+UI, documentação e mensagens em português do Brasil. O layout é mobile-first.
