@@ -12,11 +12,11 @@
 
 ## Convenções
 
-- Base URL definida por variável de ambiente (exemplo: `API_URL=http://localhost:3000`; porta final definida no bootstrap da API). No front, usar `VITE_API_URL`.
+- A API usa `PORT` (padrão `3333`) e `HOST` (padrão `0.0.0.0`); localmente, use `http://localhost:3333` como base URL. No front, configurar `VITE_API_URL`.
 - Payloads em JSON, campos em `camelCase`.
 - Rotas protegidas exigem `Authorization: Bearer <accessToken>`.
 - Token JWT de acesso com expiração de 7 dias; sem refresh token.
-- Documentação Swagger UI em `/docs` (previsto a partir do bootstrap da API).
+- Documentação Swagger UI disponível em `/docs`.
 - Datas em ISO 8601 (UTC).
 - Validação de entrada/saída com Zod; schemas compartilhados em `@todo/schemas`.
 
@@ -44,12 +44,12 @@
 
 ## Status de implementação
 
-| Recurso                          | Tarefa prevista                            |
-| -------------------------------- | ------------------------------------------ |
-| `GET /health`, Swagger, erros    | Tarefa 4 — API bootstrap/DB                |
-| `/auth/*`                        | Tarefa 6 — Autenticação fullstack          |
-| `/settings`                      | Tarefa 7 — Configurações e Timer fullstack |
-| `/tasks/*`, incluindo importação | Tarefa 8 — Tarefas e migração fullstack    |
+| Recurso                          | Status / tarefa         |
+| -------------------------------- | ----------------------- |
+| `GET /health`, Swagger, erros    | Implementado — Tarefa 4 |
+| `/auth/*`                        | Planejado — Tarefa 6    |
+| `/settings`                      | Planejado — Tarefa 7    |
+| `/tasks/*`, incluindo importação | Planejado — Tarefa 8    |
 
 ## Health
 

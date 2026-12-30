@@ -3,21 +3,21 @@
 ## Projeto
 
 Todo list com timer Pomodoro inspirado no Pomofocus. Visitantes usam apenas `localStorage`; usuários autenticados persistem tarefas e configurações no PostgreSQL e migram os dados locais no login/registro.
-O workspace foi bootstrapado na Tarefa 2 com apps/pacotes mínimos para validar o toolchain; o frontend (React + Vite + Tailwind) foi bootstrapado na Tarefa 5, a API é bootstrapada na Tarefa 4 e as features são implementadas em tarefas fullstack (Tarefas 6–8). Fonte de verdade em `docs/`: `docs/architecture.md`, `docs/regras-de-negocio.md`, `docs/data-model.md`, `docs/code-style.md`, `docs/api.md`, `docs/tarefas.md`. Visão geral em `README.md`.
+O workspace foi bootstrapado na Tarefa 2; a infraestrutura da API foi implementada na Tarefa 4 e o frontend React/Vite/Tailwind na Tarefa 5. As features serão implementadas em tarefas fullstack (Tarefas 6–8). Fonte de verdade em `docs/`: `docs/architecture.md`, `docs/regras-de-negocio.md`, `docs/data-model.md`, `docs/code-style.md`, `docs/api.md`, `docs/tarefas.md`. Visão geral em `README.md`.
 
 ## Comandos
 
-Disponíveis após o bootstrap do workspace (Tarefa 2); scripts específicos de API/web/banco serão completados nas tarefas seguintes.
+Os scripts da API/banco e do frontend estão disponíveis após as Tarefas 4 e 5.
 
 - Instalar: `pnpm install`
-- Dev: `pnpm dev` (web em Vite; API placeholder até a Tarefa 4)
+- Dev: `pnpm dev` (API e web em desenvolvimento)
 - Build: `pnpm -r build`
 - Lint: `pnpm -r lint`
 - Formatação: `pnpm format` (executar após criar/editar arquivos)
 - Typecheck: `pnpm -r typecheck`
-- Testes: `pnpm -r test` (filtrar por workspace com `pnpm --filter <app> test`; runner definido nas tarefas de API/web)
+- Testes: `pnpm -r test` (filtrar por workspace com `pnpm --filter <app> test`; API usa `node:test`)
 - Banco local: `docker compose up -d`
-- Migrations da API: `pnpm --filter api db:generate`, `pnpm --filter api db:migrate`, `pnpm --filter api db:studio` (previstos para a Tarefa 4)
+- Migrations da API: `pnpm --filter api db:generate`, `pnpm --filter api db:migrate`, `pnpm --filter api db:studio`
 - Skills do Drizzle: `pnpm exec drizzle-kit skills` (já executado na Tarefa 2; skill em `.agents/skills/drizzle`)
 
 ## Idioma e commits
@@ -50,6 +50,6 @@ Disponíveis após o bootstrap do workspace (Tarefa 2); scripts específicos de 
 
 ## Armadilhas
 
-- `apps/api` é placeholder mínimo da Tarefa 2 até o bootstrap da Tarefa 4; `apps/web` já tem bootstrap React/Vite/Tailwind (Tarefa 5), mas ainda sem features (timer, tarefas, auth), que entram nas tarefas fullstack seguintes.
+- A API já tem infraestrutura, Swagger, conexão Drizzle e `/health`; auth/settings/tasks entram nas Tarefas 6–8. O `apps/web` tem o bootstrap React/Vite/Tailwind, mas ainda não implementa as features.
 - `pnpm exec drizzle-kit skills` altera arquivos de skills do projeto; executar quando atualizar o Drizzle Kit e commitar o resultado.
 - Migrations geradas pelo Drizzle Kit não devem ser editadas manualmente.

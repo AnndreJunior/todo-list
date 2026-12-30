@@ -11,7 +11,7 @@ Status possíveis: `Concluída`, `Pendente`.
 | 1   | Documentação base do projeto                                    | `feat/docs-base`                | —            | Concluída |
 | 2   | Bootstrap do monorepo e toolchain                               | `feat/monorepo-bootstrap`       | 1            | Concluída |
 | 3   | Pacotes compartilhados (`tsconfig` e `schemas`)                 | `feat/shared-packages`          | 2            | Concluída |
-| 4   | API bootstrap, DB e infraestrutura                              | `feat/api-bootstrap-db`         | 2, 3         | Pendente  |
+| 4   | API bootstrap, DB e infraestrutura                              | `feat/api-bootstrap-db`         | 2, 3         | Concluída |
 | 5   | Web bootstrap: estrutura React, estilos base e home placeholder | `feat/web-bootstrap`            | 2, 3         | Concluída |
 | 6   | Autenticação fullstack                                          | `feat/auth-fullstack`           | 4, 5         | Pendente  |
 | 7   | Configurações e Timer fullstack                                 | `feat/settings-timer-fullstack` | 6            | Pendente  |
@@ -92,7 +92,7 @@ Status possíveis: `Concluída`, `Pendente`.
 
 ## Tarefa 4 — API bootstrap, DB e infraestrutura
 
-**Status:** Pendente
+**Status:** Concluída
 **Branch:** `feat/api-bootstrap-db`
 **Dependências:** Tarefas 2 e 3
 
@@ -109,11 +109,11 @@ Status possíveis: `Concluída`, `Pendente`.
 
 **Critérios de aceite:**
 
-- [ ] `pnpm --filter api dev` sobe a API; `GET /health` responde `{ "status": "ok" }`.
-- [ ] Swagger UI acessível em `/docs` com as rotas documentadas.
-- [ ] Migration roda em banco limpo (Docker Compose + migrate).
-- [ ] Env inválida falha com mensagem clara.
-- [ ] `pnpm --filter api typecheck` e `build` passam.
+- [x] `pnpm --filter api dev` sobe a API; `GET /health` responde `{ "status": "ok" }`.
+- [x] Swagger UI acessível em `/docs` com as rotas documentadas.
+- [x] Migration roda em banco limpo (Docker Compose + migrate).
+- [x] Env inválida falha com mensagem clara.
+- [x] `pnpm --filter api typecheck` e `build` passam.
 
 ## Tarefa 5 — Web bootstrap: estrutura React, estilos base e home placeholder
 

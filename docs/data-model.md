@@ -35,7 +35,7 @@ Convenção: colunas no banco em `snake_case`; payloads JSON/TS da API em `camel
 | created_at      | timestamptz | NOT NULL, default `now()`                    | Data de criação              |
 | updated_at      | timestamptz | NOT NULL, default `now()`                    | Última atualização           |
 
-Índice previsto: `(user_id, position)` para listagem ordenada.
+A migration inicial cria o índice `(user_id, position)` para listagem ordenada.
 
 ### `settings`
 

@@ -56,7 +56,7 @@ Convenções para manter o código consistente entre os apps do monorepo. Detalh
 
 - API: TDD estrito em domínio/services (teste antes, falha por ausência de implementação, depois implementação). Controllers, rotas e repositories: implementar primeiro e testar depois.
 - Web: seguir o padrão definido na tarefa; quando houver testes, cobrir regras de timer/store e fluxos principais.
-- Usar banco de teste isolado (nunca o banco de produção); ferramenta e setup serão definidos no bootstrap da API.
+- Usar banco de teste isolado (nunca o banco de produção); a suíte atual da API usa `node:test` e testa a aplicação via `fastify.inject`.
 
 ## Formatação
 

@@ -86,12 +86,12 @@ Ao autenticar com dados de visitante presentes, o front executa a migração des
 ## Fluxo de migrations (Drizzle)
 
 - Configuração: `apps/api/drizzle.config.ts` e schema em `apps/api/src/db/schema/`.
-- Gerar migration: `pnpm --filter api db:generate` (previsto).
-- Aplicar migrations: `pnpm --filter api db:migrate` (previsto).
-- Inspecionar banco: `pnpm --filter api db:studio` (previsto).
+- Gerar migration: `pnpm --filter api db:generate`.
+- Aplicar migrations: `pnpm --filter api db:migrate`.
+- Inspecionar banco: `pnpm --filter api db:studio`.
 - Migrations geradas não devem ser editadas manualmente.
 
-## Comandos de rotina (previstos)
+## Comandos de rotina
 
 | Ação                         | Comando                        |
 | ---------------------------- | ------------------------------ |
@@ -107,4 +107,4 @@ Ao autenticar com dados de visitante presentes, o front executa a migração des
 | Rodar apenas o web           | `pnpm --filter web dev`        |
 | Instalar skills do Drizzle   | `pnpm exec drizzle-kit skills` |
 
-Esses comandos serão criados nas tarefas de bootstrap do monorepo, API e web.
+Os scripts da raiz, da API e do frontend estão disponíveis. As features de domínio da API e do frontend entram nas Tarefas 6–8.
