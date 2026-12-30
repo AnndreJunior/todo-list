@@ -44,12 +44,12 @@
 
 ## Status de implementação
 
-| Recurso                          | Tarefa prevista             |
-| -------------------------------- | --------------------------- |
-| `GET /health`, Swagger, erros    | Tarefa 4 — API bootstrap/DB |
-| `/auth/*`                        | Tarefa 5 — API auth         |
-| `/settings`                      | Tarefa 6 — API settings     |
-| `/tasks/*`, incluindo importação | Tarefa 7 — API tasks        |
+| Recurso                          | Tarefa prevista                            |
+| -------------------------------- | ------------------------------------------ |
+| `GET /health`, Swagger, erros    | Tarefa 4 — API bootstrap/DB                |
+| `/auth/*`                        | Tarefa 6 — Autenticação fullstack          |
+| `/settings`                      | Tarefa 7 — Configurações e Timer fullstack |
+| `/tasks/*`, incluindo importação | Tarefa 8 — Tarefas e migração fullstack    |
 
 ## Health
 

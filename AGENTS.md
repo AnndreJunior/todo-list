@@ -3,7 +3,7 @@
 ## Projeto
 
 Todo list com timer Pomodoro inspirado no Pomofocus. Visitantes usam apenas `localStorage`; usuários autenticados persistem tarefas e configurações no PostgreSQL e migram os dados locais no login/registro.
-O workspace foi bootstrapado na Tarefa 2 com apps/pacotes mínimos para validar o toolchain; API e web são implementados nas tarefas seguintes. Fonte de verdade em `docs/`: `docs/architecture.md`, `docs/regras-de-negocio.md`, `docs/data-model.md`, `docs/code-style.md`, `docs/api.md`, `docs/tarefas.md`. Visão geral em `README.md`.
+O workspace foi bootstrapado na Tarefa 2 com apps/pacotes mínimos para validar o toolchain; a API é bootstrapada na Tarefa 4, o frontend na Tarefa 5 e as features são implementadas em tarefas fullstack (Tarefas 6–8). Fonte de verdade em `docs/`: `docs/architecture.md`, `docs/regras-de-negocio.md`, `docs/data-model.md`, `docs/code-style.md`, `docs/api.md`, `docs/tarefas.md`. Visão geral em `README.md`.
 
 ## Comandos
 
@@ -50,6 +50,6 @@ Disponíveis após o bootstrap do workspace (Tarefa 2); scripts específicos de 
 
 ## Armadilhas
 
-- `apps/api` e `apps/web` são placeholders mínimos da Tarefa 2; não trate como implementados até as tarefas de bootstrap de cada app.
+- `apps/api` e `apps/web` são placeholders mínimos da Tarefa 2 até seus bootstraps (Tarefas 4 e 5); as features entram nas tarefas fullstack seguintes.
 - `pnpm exec drizzle-kit skills` altera arquivos de skills do projeto; executar quando atualizar o Drizzle Kit e commitar o resultado.
 - Migrations geradas pelo Drizzle Kit não devem ser editadas manualmente.

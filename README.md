@@ -11,7 +11,7 @@ Aplicação de lista de tarefas com timer Pomodoro inspirado no Pomofocus. Usuá
 
 ## Status
 
-Bootstrap do monorepo e toolchain concluído (Tarefa 2). Os apps `api` e `web` ainda são placeholders mínimos; API, web e migrations serão adicionados nas próximas tarefas.
+Tarefas 1–3 concluídas (documentação base, bootstrap do monorepo e pacotes compartilhados). Em seguida vêm o bootstrap da API/banco (Tarefa 4), o bootstrap do frontend (Tarefa 5) e as features fullstack (Tarefas 6–8); os apps `api` e `web` ainda são placeholders mínimos.
 
 ## Como executar
 
