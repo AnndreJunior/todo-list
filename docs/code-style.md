@@ -60,7 +60,7 @@ Convenções para manter o código consistente entre os apps do monorepo. Detalh
 
 ## Formatação
 
-- A base de TS, lint e formatação fica na raiz do workspace: `tsconfig.base.json`, ESLint (flat config em `eslint.config.mjs`) e Prettier (`.prettierrc.json`).
+- A base de TS fica em `packages/tsconfig` (`@todo/tsconfig`: `base.json`, `node.json` e `react.json`); os apps e pacotes estendem esses arquivos. ESLint (flat config em `eslint.config.mjs`) e Prettier (`.prettierrc.json`) ficam na raiz do workspace.
 - Após criar/editar arquivos, rodar `pnpm format` e corrigir apontamentos de `pnpm -r lint` e `pnpm -r typecheck`.
 - Seguir a configuração do projeto (Prettier/ESLint) em vez de formatar manualmente.
 - Evitar comentários óbvios; quando necessários, explicar o "porquê" em pt-BR.

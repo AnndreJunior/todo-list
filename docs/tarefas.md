@@ -10,7 +10,7 @@ Status possíveis: `Concluída`, `Pendente`.
 | --- | ----------------------------------------------------- | ------------------------------- | ------------ | --------- |
 | 1   | Documentação base do projeto                          | `feat/docs-base`                | —            | Concluída |
 | 2   | Bootstrap do monorepo e toolchain                     | `feat/monorepo-bootstrap`       | 1            | Concluída |
-| 3   | Pacotes compartilhados (`tsconfig` e `schemas`)       | `feat/shared-packages`          | 2            | Pendente  |
+| 3   | Pacotes compartilhados (`tsconfig` e `schemas`)       | `feat/shared-packages`          | 2            | Concluída |
 | 4   | API bootstrap, DB e infraestrutura                    | `feat/api-bootstrap-db`         | 2, 3         | Pendente  |
 | 5   | API: autenticação                                     | `feat/api-auth`                 | 4            | Pendente  |
 | 6   | API: configurações do usuário                         | `feat/api-settings`             | 5            | Pendente  |
@@ -74,7 +74,7 @@ Status possíveis: `Concluída`, `Pendente`.
 
 ## Tarefa 3 — Pacotes compartilhados (`tsconfig` e `schemas`)
 
-**Status:** Pendente
+**Status:** Concluída
 **Branch:** `feat/shared-packages`
 **Dependências:** Tarefa 2
 
@@ -88,10 +88,10 @@ Status possíveis: `Concluída`, `Pendente`.
 
 **Critérios de aceite:**
 
-- [ ] Apps/pacotes importam `@todo/schemas` e `@todo/tsconfig`.
-- [ ] Schemas cobrem os campos e limites de `docs/data-model.md`/`docs/regras-de-negocio.md` (pomodoros >= 0, minutos > 0, título obrigatório, senha mínima de 8 caracteres etc.).
-- [ ] `pnpm -r typecheck` passa.
-- [ ] Sem duplicação de contrato entre front e back para entidades principais.
+- [x] Apps/pacotes importam `@todo/schemas` e `@todo/tsconfig`.
+- [x] Schemas cobrem os campos e limites de `docs/data-model.md`/`docs/regras-de-negocio.md` (pomodoros >= 0, minutos > 0, título obrigatório, senha mínima de 8 caracteres etc.).
+- [x] `pnpm -r typecheck` passa.
+- [x] Sem duplicação de contrato entre front e back para entidades principais.
 
 ## Tarefa 4 — API bootstrap, DB e infraestrutura
 
