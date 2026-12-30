@@ -93,18 +93,18 @@ Ao autenticar com dados de visitante presentes, o front executa a migração des
 
 ## Comandos de rotina (previstos)
 
-| Ação | Comando |
-|---|---|
-| Subir PostgreSQL local | `docker compose up -d` |
-| Instalar dependências | `pnpm install` |
-| Rodar web + API em dev | `pnpm dev` |
-| Build de todos os workspaces | `pnpm -r build` |
-| Lint | `pnpm -r lint` |
-| Typecheck | `pnpm -r typecheck` |
-| Testes | `pnpm -r test` |
-| Formatação | `pnpm format` |
-| Rodar apenas a API | `pnpm --filter api dev` |
-| Rodar apenas o web | `pnpm --filter web dev` |
-| Instalar skills do Drizzle | `pnpm exec drizzle-kit skills` |
+| Ação                         | Comando                        |
+| ---------------------------- | ------------------------------ |
+| Subir PostgreSQL local       | `docker compose up -d`         |
+| Instalar dependências        | `pnpm install`                 |
+| Rodar web + API em dev       | `pnpm dev`                     |
+| Build de todos os workspaces | `pnpm -r build`                |
+| Lint                         | `pnpm -r lint`                 |
+| Typecheck                    | `pnpm -r typecheck`            |
+| Testes                       | `pnpm -r test`                 |
+| Formatação                   | `pnpm format`                  |
+| Rodar apenas a API           | `pnpm --filter api dev`        |
+| Rodar apenas o web           | `pnpm --filter web dev`        |
+| Instalar skills do Drizzle   | `pnpm exec drizzle-kit skills` |
 
 Esses comandos serão criados nas tarefas de bootstrap do monorepo, API e web.

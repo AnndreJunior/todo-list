@@ -1,0 +1,21 @@
+# Dependências
+node_modules/
+.pnpm-store/
+
+# Build e artefatos
+dist/
+build/
+coverage/
+.turbo/
+*.tsbuildinfo
+.vite/
+
+# Ambiente
+.env
+.env.*
+!.env.example
+!.env.test.example
+
+# Sistema e logs
+.DS_Store
+*.log
