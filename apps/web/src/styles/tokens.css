@@ -1,0 +1,52 @@
+@theme {
+  --font-sans: 'Nunito Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Nunito Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Paleta inspirada no Pomofocus */
+  --color-focus: #ba4949;
+  --color-focus-strong: #9f3b3b;
+  --color-focus-soft: #f8e6e6;
+  --color-short-break: #38858a;
+  --color-short-break-strong: #2c6a6e;
+  --color-short-break-soft: #e3f1f2;
+  --color-long-break: #397097;
+  --color-long-break-strong: #2c5978;
+  --color-long-break-soft: #e4eef6;
+
+  --color-background: #f6f1ea;
+  --color-surface: #fffdf9;
+  --color-surface-muted: #efe7dc;
+  --color-ink: #2e2924;
+  --color-ink-muted: #6d6258;
+  --color-line: #e3d8cb;
+
+  /* Escala tipográfica */
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.02em;
+  --text-display: 2.25rem;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.03em;
+  --text-timer: 4rem;
+  --text-timer--line-height: 1;
+  --text-timer--letter-spacing: -0.04em;
+
+  /* Espaçamento */
+  --spacing-gutter: 1.25rem;
+  --spacing-section: 3.5rem;
+
+  /* Raios */
+  --radius-control: 0.875rem;
+  --radius-card: 1.75rem;
+  --radius-pill: 9999px;
+
+  /* Sombras */
+  --shadow-soft: 0 12px 30px -18px rgb(72 45 20 / 0.3);
+  --shadow-card: 0 28px 60px -28px rgb(72 45 20 / 0.45);
+}

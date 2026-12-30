@@ -107,4 +107,4 @@ Ao autenticar com dados de visitante presentes, o front executa a migração des
 | Rodar apenas o web           | `pnpm --filter web dev`        |
 | Instalar skills do Drizzle   | `pnpm exec drizzle-kit skills` |
 
-Os scripts da raiz e da API estão disponíveis; o frontend ainda está no bootstrap mínimo até a Tarefa 5.
+Os scripts da raiz, da API e do frontend estão disponíveis. As features de domínio da API e do frontend entram nas Tarefas 6–8.

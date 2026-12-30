@@ -3,14 +3,14 @@
 ## Projeto
 
 Todo list com timer Pomodoro inspirado no Pomofocus. Visitantes usam apenas `localStorage`; usuários autenticados persistem tarefas e configurações no PostgreSQL e migram os dados locais no login/registro.
-O workspace foi bootstrapado na Tarefa 2; a API e sua infraestrutura foram implementadas na Tarefa 4, o frontend será bootstrapado na Tarefa 5 e as features serão implementadas em tarefas fullstack (Tarefas 6–8). Fonte de verdade em `docs/`: `docs/architecture.md`, `docs/regras-de-negocio.md`, `docs/data-model.md`, `docs/code-style.md`, `docs/api.md`, `docs/tarefas.md`. Visão geral em `README.md`.
+O workspace foi bootstrapado na Tarefa 2; a infraestrutura da API foi implementada na Tarefa 4 e o frontend React/Vite/Tailwind na Tarefa 5. As features serão implementadas em tarefas fullstack (Tarefas 6–8). Fonte de verdade em `docs/`: `docs/architecture.md`, `docs/regras-de-negocio.md`, `docs/data-model.md`, `docs/code-style.md`, `docs/api.md`, `docs/tarefas.md`. Visão geral em `README.md`.
 
 ## Comandos
 
-Os scripts da API e do banco estão disponíveis após a Tarefa 4; os scripts finais do frontend serão definidos na Tarefa 5.
+Os scripts da API/banco e do frontend estão disponíveis após as Tarefas 4 e 5.
 
 - Instalar: `pnpm install`
-- Dev: `pnpm dev` (API implementada; frontend ainda placeholder até a Tarefa 5)
+- Dev: `pnpm dev` (API e web em desenvolvimento)
 - Build: `pnpm -r build`
 - Lint: `pnpm -r lint`
 - Formatação: `pnpm format` (executar após criar/editar arquivos)
@@ -50,6 +50,6 @@ Os scripts da API e do banco estão disponíveis após a Tarefa 4; os scripts fi
 
 ## Armadilhas
 
-- A API já tem infraestrutura, Swagger, conexão Drizzle e `/health`; auth/settings/tasks entram nas Tarefas 6–8. O `apps/web` permanece placeholder até a Tarefa 5.
+- A API já tem infraestrutura, Swagger, conexão Drizzle e `/health`; auth/settings/tasks entram nas Tarefas 6–8. O `apps/web` tem o bootstrap React/Vite/Tailwind, mas ainda não implementa as features.
 - `pnpm exec drizzle-kit skills` altera arquivos de skills do projeto; executar quando atualizar o Drizzle Kit e commitar o resultado.
 - Migrations geradas pelo Drizzle Kit não devem ser editadas manualmente.
