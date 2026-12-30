@@ -40,7 +40,7 @@ Disponíveis após o bootstrap do workspace (Tarefa 2); scripts específicos de 
 
 - Ler `docs/` antes de implementar e atualizar o documento dono quando uma regra, endpoint ou decisão mudar; não duplicar conteúdo entre docs.
 - Arquitetura em camadas: na API, `routes -> controller -> service -> repository`; regra de negócio fica em `service` e acesso a banco apenas em `repository`.
-- Validação com Zod nas bordas; schemas/tipos compartilhados em `packages/schemas` (`@todo/schemas`).
+- Validação com Zod nas bordas; schemas/tipos compartilhados em `packages/schemas` (`@todo/schemas`) e configs TS em `packages/tsconfig` (`@todo/tsconfig`).
 - Front consome a API com `fetch` nativo (sem axios), centralizado em `services/api`; formulários usam `react-hook-form` + `zodResolver`.
 - Visitante nunca chama endpoints de tasks/settings; persiste somente em `localStorage` versionado.
 - Migração `localStorage -> banco` no login/registro segue `docs/regras-de-negocio.md`; não limpar dados locais em falha parcial.
