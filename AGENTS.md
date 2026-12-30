@@ -1,23 +1,27 @@
 # AGENTS.md
 
 ## Projeto
+
 Todo list com timer Pomodoro inspirado no Pomofocus. Visitantes usam apenas `localStorage`; usuários autenticados persistem tarefas e configurações no PostgreSQL e migram os dados locais no login/registro.
-Ainda não há código de aplicação: o repositório está na etapa de documentação inicial. Fonte de verdade em `docs/`: `docs/architecture.md`, `docs/regras-de-negocio.md`, `docs/data-model.md`, `docs/code-style.md`, `docs/api.md`, `docs/tarefas.md`. Visão geral em `README.md`.
+O workspace foi bootstrapado na Tarefa 2 com apps/pacotes mínimos para validar o toolchain; API e web são implementados nas tarefas seguintes. Fonte de verdade em `docs/`: `docs/architecture.md`, `docs/regras-de-negocio.md`, `docs/data-model.md`, `docs/code-style.md`, `docs/api.md`, `docs/tarefas.md`. Visão geral em `README.md`.
 
 ## Comandos
-Ainda não existem `package.json` nem scripts. Os comandos abaixo são **previstos** e devem ser criados nas tarefas de bootstrap (monorepo, API e web). Não assuma que já funcionam.
-- Instalar: `pnpm install` (previsto)
-- Dev: `pnpm dev` (previsto)
-- Build: `pnpm -r build` (previsto)
-- Lint: `pnpm -r lint` (previsto)
-- Formatação: `pnpm format` (previsto — executar após criar/editar arquivos quando existir)
-- Typecheck: `pnpm -r typecheck` (previsto)
-- Testes: `pnpm -r test` (previsto; filtrar por workspace com `pnpm --filter <app> test`)
-- Banco local: `docker compose up -d` (previsto)
-- Migrations da API: `pnpm --filter api db:generate`, `pnpm --filter api db:migrate`, `pnpm --filter api db:studio` (previstos)
-- Skills do Drizzle: `pnpm exec drizzle-kit skills` (executar na tarefa de bootstrap do monorepo)
+
+Disponíveis após o bootstrap do workspace (Tarefa 2); scripts específicos de API/web/banco serão completados nas tarefas seguintes.
+
+- Instalar: `pnpm install`
+- Dev: `pnpm dev` (placeholders até as tarefas de API e web)
+- Build: `pnpm -r build`
+- Lint: `pnpm -r lint`
+- Formatação: `pnpm format` (executar após criar/editar arquivos)
+- Typecheck: `pnpm -r typecheck`
+- Testes: `pnpm -r test` (filtrar por workspace com `pnpm --filter <app> test`; runner definido nas tarefas de API/web)
+- Banco local: `docker compose up -d`
+- Migrations da API: `pnpm --filter api db:generate`, `pnpm --filter api db:migrate`, `pnpm --filter api db:studio` (previstos para a Tarefa 4)
+- Skills do Drizzle: `pnpm exec drizzle-kit skills` (já executado na Tarefa 2; skill em `.agents/skills/drizzle`)
 
 ## Idioma e commits
+
 - Documentação, UI, mensagens de erro e commits/PRs em pt-BR.
 - Identificadores de código (variáveis, funções, tipos, arquivos) em inglês.
 - Conventional Commits em pt-BR: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.
@@ -25,6 +29,7 @@ Ainda não existem `package.json` nem scripts. Os comandos abaixo são **previst
 - Não commitar arquivos fora do escopo da tarefa; nunca commitar `.env`, credenciais, `node_modules` ou artefatos de build.
 
 ## Git e PR
+
 - Uma branch por tarefa: `feat/<slug>` ou `fix/<slug>`.
 - Ao concluir a tarefa: rodar as verificações aplicáveis, commitar, fazer push e **abrir a PR automaticamente** com GitHub CLI (`gh pr create`).
 - O corpo da PR deve conter contexto, o que foi feito, como testar, verificações e observações (modelo da skill `fluxo-pr`).
@@ -32,6 +37,7 @@ Ainda não existem `package.json` nem scripts. Os comandos abaixo são **previst
 - Se `gh` não estiver autenticado ou o remoto não existir, avisar e parar.
 
 ## Convenções críticas
+
 - Ler `docs/` antes de implementar e atualizar o documento dono quando uma regra, endpoint ou decisão mudar; não duplicar conteúdo entre docs.
 - Arquitetura em camadas: na API, `routes -> controller -> service -> repository`; regra de negócio fica em `service` e acesso a banco apenas em `repository`.
 - Validação com Zod nas bordas; schemas/tipos compartilhados em `packages/schemas` (`@todo/schemas`).
@@ -43,6 +49,7 @@ Ainda não existem `package.json` nem scripts. Os comandos abaixo são **previst
 - UI em pt-BR e mobile-first.
 
 ## Armadilhas
-- O repositório ainda não possui código nem scripts npm; não citar/executar comandos como existentes antes de criá-los.
-- `pnpm exec drizzle-kit skills` altera arquivos de skills do projeto; executar na tarefa de bootstrap e commitar o resultado.
+
+- `apps/api` e `apps/web` são placeholders mínimos da Tarefa 2; não trate como implementados até as tarefas de bootstrap de cada app.
+- `pnpm exec drizzle-kit skills` altera arquivos de skills do projeto; executar quando atualizar o Drizzle Kit e commitar o resultado.
 - Migrations geradas pelo Drizzle Kit não devem ser editadas manualmente.

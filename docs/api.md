@@ -27,31 +27,29 @@
   "error": {
     "code": "VALIDATION_ERROR",
     "message": "Dados inválidos.",
-    "details": [
-      { "path": "title", "message": "Título é obrigatório." }
-    ]
+    "details": [{ "path": "title", "message": "Título é obrigatório." }]
   }
 }
 ```
 
 `details` é opcional (normalmente presente em `VALIDATION_ERROR`).
 
-| HTTP | `code` | Quando |
-|---|---|---|
-| 400 | `VALIDATION_ERROR` | Corpo/params/query inválidos |
-| 401 | `UNAUTHORIZED` | Token ausente, inválido/expirado ou credenciais inválidas |
-| 404 | `NOT_FOUND` | Recurso inexistente ou de outro usuário |
-| 409 | `CONFLICT` | E-mail já cadastrado; conta já possui tarefas na importação |
-| 500 | `INTERNAL_ERROR` | Erro inesperado (sem detalhes internos) |
+| HTTP | `code`             | Quando                                                      |
+| ---- | ------------------ | ----------------------------------------------------------- |
+| 400  | `VALIDATION_ERROR` | Corpo/params/query inválidos                                |
+| 401  | `UNAUTHORIZED`     | Token ausente, inválido/expirado ou credenciais inválidas   |
+| 404  | `NOT_FOUND`        | Recurso inexistente ou de outro usuário                     |
+| 409  | `CONFLICT`         | E-mail já cadastrado; conta já possui tarefas na importação |
+| 500  | `INTERNAL_ERROR`   | Erro inesperado (sem detalhes internos)                     |
 
 ## Status de implementação
 
-| Recurso | Tarefa prevista |
-|---|---|
-| `GET /health`, Swagger, erros | Tarefa 4 — API bootstrap/DB |
-| `/auth/*` | Tarefa 5 — API auth |
-| `/settings` | Tarefa 6 — API settings |
-| `/tasks/*`, incluindo importação | Tarefa 7 — API tasks |
+| Recurso                          | Tarefa prevista             |
+| -------------------------------- | --------------------------- |
+| `GET /health`, Swagger, erros    | Tarefa 4 — API bootstrap/DB |
+| `/auth/*`                        | Tarefa 5 — API auth         |
+| `/settings`                      | Tarefa 6 — API settings     |
+| `/tasks/*`, incluindo importação | Tarefa 7 — API tasks        |
 
 ## Health
 

@@ -56,11 +56,12 @@ Convenções para manter o código consistente entre os apps do monorepo. Detalh
 
 - API: TDD estrito em domínio/services (teste antes, falha por ausência de implementação, depois implementação). Controllers, rotas e repositories: implementar primeiro e testar depois.
 - Web: seguir o padrão definido na tarefa; quando houver testes, cobrir regras de timer/store e fluxos principais.
-- Usar banco de teste isolado (nunca o banco de produção); ferramenta e setup definidos na tarefa de bootstrap do monorepo.
+- Usar banco de teste isolado (nunca o banco de produção); ferramenta e setup serão definidos no bootstrap da API.
 
 ## Formatação
 
-- Formatação e lint serão configurados na tarefa de bootstrap (Tarefa 2). Após criar/editar arquivos, rodar `pnpm format` (previsto) e corrigir apontamentos de `pnpm -r lint` (previsto).
+- A base de TS, lint e formatação fica na raiz do workspace: `tsconfig.base.json`, ESLint (flat config em `eslint.config.mjs`) e Prettier (`.prettierrc.json`).
+- Após criar/editar arquivos, rodar `pnpm format` e corrigir apontamentos de `pnpm -r lint` e `pnpm -r typecheck`.
 - Seguir a configuração do projeto (Prettier/ESLint) em vez de formatar manualmente.
 - Evitar comentários óbvios; quando necessários, explicar o "porquê" em pt-BR.
 

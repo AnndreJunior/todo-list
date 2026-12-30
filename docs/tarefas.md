@@ -6,20 +6,20 @@ Status possíveis: `Concluída`, `Pendente`.
 
 ## Resumo
 
-| # | Tarefa | Branch | Dependências | Status |
-|---|---|---|---|---|
-| 1 | Documentação base do projeto | `feat/docs-base` | — | Concluída |
-| 2 | Bootstrap do monorepo e toolchain | `feat/monorepo-bootstrap` | 1 | Pendente |
-| 3 | Pacotes compartilhados (`tsconfig` e `schemas`) | `feat/shared-packages` | 2 | Pendente |
-| 4 | API bootstrap, DB e infraestrutura | `feat/api-bootstrap-db` | 2, 3 | Pendente |
-| 5 | API: autenticação | `feat/api-auth` | 4 | Pendente |
-| 6 | API: configurações do usuário | `feat/api-settings` | 5 | Pendente |
-| 7 | API: tarefas | `feat/api-tasks` | 5 | Pendente |
-| 8 | Web bootstrap e shell mobile-first | `feat/web-bootstrap` | 2, 3 | Pendente |
-| 9 | Web: timer Pomodoro (visitante) | `feat/web-timer` | 8 | Pendente |
-| 10 | Web: tarefas e configurações (visitante/localStorage) | `feat/web-tasks-settings-guest` | 8, 9, 3 | Pendente |
-| 11 | Web: autenticação e migração localStorage -> banco | `feat/web-auth-migration` | 5, 6, 7, 10 | Pendente |
-| 12 | Polimento, QA e documentação final | `feat/polish-docs-final` | 1–11 | Pendente |
+| #   | Tarefa                                                | Branch                          | Dependências | Status    |
+| --- | ----------------------------------------------------- | ------------------------------- | ------------ | --------- |
+| 1   | Documentação base do projeto                          | `feat/docs-base`                | —            | Concluída |
+| 2   | Bootstrap do monorepo e toolchain                     | `feat/monorepo-bootstrap`       | 1            | Concluída |
+| 3   | Pacotes compartilhados (`tsconfig` e `schemas`)       | `feat/shared-packages`          | 2            | Pendente  |
+| 4   | API bootstrap, DB e infraestrutura                    | `feat/api-bootstrap-db`         | 2, 3         | Pendente  |
+| 5   | API: autenticação                                     | `feat/api-auth`                 | 4            | Pendente  |
+| 6   | API: configurações do usuário                         | `feat/api-settings`             | 5            | Pendente  |
+| 7   | API: tarefas                                          | `feat/api-tasks`                | 5            | Pendente  |
+| 8   | Web bootstrap e shell mobile-first                    | `feat/web-bootstrap`            | 2, 3         | Pendente  |
+| 9   | Web: timer Pomodoro (visitante)                       | `feat/web-timer`                | 8            | Pendente  |
+| 10  | Web: tarefas e configurações (visitante/localStorage) | `feat/web-tasks-settings-guest` | 8, 9, 3      | Pendente  |
+| 11  | Web: autenticação e migração localStorage -> banco    | `feat/web-auth-migration`       | 5, 6, 7, 10  | Pendente  |
+| 12  | Polimento, QA e documentação final                    | `feat/polish-docs-final`        | 1–11         | Pendente  |
 
 ## Tarefa 1 — Documentação base do projeto
 
@@ -30,12 +30,14 @@ Status possíveis: `Concluída`, `Pendente`.
 **Objetivo:** criar a fonte de verdade antes do código.
 
 **Escopo:**
+
 - `AGENTS.md` com comandos previstos, idioma, fluxo de commits/PR e convenções críticas.
 - `docs/architecture.md`, `docs/data-model.md`, `docs/regras-de-negocio.md`, `docs/code-style.md`, `docs/api.md`.
 - `docs/tarefas.md` com a divisão das tarefas e status.
 - `README.md` com visão geral, stack e instruções previstas.
 
 **Critérios de aceite:**
+
 - [x] Arquivos existem: `AGENTS.md`, `README.md`, `docs/architecture.md`, `docs/data-model.md`, `docs/regras-de-negocio.md`, `docs/code-style.md`, `docs/api.md`, `docs/tarefas.md`.
 - [x] Conteúdo consistente com as decisões confirmadas (localStorage guest + migração no login, JWT 7 dias, Drizzle, pnpm/Turborepo, mobile-first pt-BR).
 - [x] Sem duplicação indevida entre docs; `AGENTS.md` referencia `docs/`.
@@ -47,13 +49,14 @@ Status possíveis: `Concluída`, `Pendente`.
 
 ## Tarefa 2 — Bootstrap do monorepo e toolchain
 
-**Status:** Pendente
+**Status:** Concluída
 **Branch:** `feat/monorepo-bootstrap`
 **Dependências:** Tarefa 1
 
 **Objetivo:** base executável do workspace.
 
 **Escopo:**
+
 - `pnpm-workspace.yaml` (`apps/*`, `packages/*`), `package.json` raiz (scripts Turbo), `turbo.json` (`dev`, `build`, `lint`, `typecheck`, `test`, `format`).
 - `.gitignore`, `.nvmrc`/engine (opcional), `.env.example` raiz.
 - `docker-compose.yml` com PostgreSQL (volume, porta, credenciais de dev).
@@ -61,12 +64,13 @@ Status possíveis: `Concluída`, `Pendente`.
 - Instalar skills do Drizzle com `pnpm exec drizzle-kit skills` (após dependência disponível) e commitar o resultado gerado.
 
 **Critérios de aceite:**
-- [ ] `pnpm install` funciona na raiz.
-- [ ] `docker compose up -d` sobe o PostgreSQL local.
-- [ ] `pnpm -r lint`, `pnpm -r typecheck` e `pnpm -r build` executam com apps/pacotes mínimos.
-- [ ] `.env.example` documenta as variáveis necessárias (banco, `JWT_SECRET`, etc.).
-- [ ] Skills do Drizzle instaladas/atualizadas e arquivos resultantes commitados.
-- [ ] Formatação disponível por `pnpm format`.
+
+- [x] `pnpm install` funciona na raiz.
+- [x] `docker compose up -d` sobe o PostgreSQL local.
+- [x] `pnpm -r lint`, `pnpm -r typecheck` e `pnpm -r build` executam com apps/pacotes mínimos.
+- [x] `.env.example` documenta as variáveis necessárias (banco, `JWT_SECRET`, etc.).
+- [x] Skills do Drizzle instaladas/atualizadas e arquivos resultantes commitados.
+- [x] Formatação disponível por `pnpm format`.
 
 ## Tarefa 3 — Pacotes compartilhados (`tsconfig` e `schemas`)
 
@@ -77,11 +81,13 @@ Status possíveis: `Concluída`, `Pendente`.
 **Objetivo:** contratos reutilizáveis entre web e API.
 
 **Escopo:**
+
 - `packages/tsconfig`: `base.json`, `node.json`, `react.json` (ou equivalente).
 - `packages/schemas`: Zod + tipos inferidos para auth, task, settings e common; exportação por `index.ts`.
 - Build/typecheck do pacote e importação como `@todo/schemas` e `@todo/tsconfig`.
 
 **Critérios de aceite:**
+
 - [ ] Apps/pacotes importam `@todo/schemas` e `@todo/tsconfig`.
 - [ ] Schemas cobrem os campos e limites de `docs/data-model.md`/`docs/regras-de-negocio.md` (pomodoros >= 0, minutos > 0, título obrigatório, senha mínima de 8 caracteres etc.).
 - [ ] `pnpm -r typecheck` passa.
@@ -96,6 +102,7 @@ Status possíveis: `Concluída`, `Pendente`.
 **Objetivo:** API Fastify rodando com Swagger, Zod e Drizzle conectados.
 
 **Escopo:**
+
 - `apps/api` com estrutura em camadas: `server.ts`, `app.ts`, `env.ts` (Zod).
 - Plugins: Swagger + Swagger UI em `/docs`, CORS, `fastify-type-provider-zod`.
 - Conexão `pg` + Drizzle, `drizzle.config.ts`, schema Drizzle (`users`, `tasks`, `settings`), migration inicial.
@@ -104,6 +111,7 @@ Status possíveis: `Concluída`, `Pendente`.
 - Scripts: `dev`, `build`, `test`, `db:generate`, `db:migrate`, `db:studio`.
 
 **Critérios de aceite:**
+
 - [ ] `pnpm --filter api dev` sobe a API; `GET /health` responde `{ "status": "ok" }`.
 - [ ] Swagger UI acessível em `/docs` com as rotas documentadas.
 - [ ] Migration roda em banco limpo (Docker Compose + migrate).
@@ -119,6 +127,7 @@ Status possíveis: `Concluída`, `Pendente`.
 **Objetivo:** cadastro/login/me com JWT simples de 7 dias.
 
 **Escopo:**
+
 - Módulo `auth` (routes/controller/service/repository).
 - `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `POST /auth/logout`.
 - Hash de senha, emissão de JWT (`exp` 7 dias) e guard/decorator de usuário autenticado.
@@ -126,6 +135,7 @@ Status possíveis: `Concluída`, `Pendente`.
 - Testes TDD para regras de service.
 
 **Critérios de aceite:**
+
 - [ ] Register cria o usuário e retorna **apenas** `{ accessToken }`; `password_hash` nunca é exposto.
 - [ ] Login válido retorna **apenas** `{ accessToken }`; login inválido retorna 401 genérico.
 - [ ] `GET /auth/me` exige Bearer válido e retorna `{ user }` (único endpoint com dados do usuário).
@@ -142,12 +152,14 @@ Status possíveis: `Concluída`, `Pendente`.
 **Objetivo:** persistir configurações do Pomodoro por usuário.
 
 **Escopo:**
+
 - Módulo `settings` (routes/controller/service/repository).
 - `GET /settings` (retorna defaults e cria se ausente) e `PUT /settings` (upsert do objeto completo).
 - Validação Zod com limites definidos em `docs/regras-de-negocio.md`.
 - Testes TDD para regras de service.
 
 **Critérios de aceite:**
+
 - [ ] Usuário autenticado obtém/atualiza apenas as próprias configurações.
 - [ ] `PUT /settings` persiste e retorna valores normalizados.
 - [ ] Dados inválidos retornam 400 com erro padronizado.
@@ -162,6 +174,7 @@ Status possíveis: `Concluída`, `Pendente`.
 **Objetivo:** CRUD de tarefas persistidas por usuário, com reordenação e importação.
 
 **Escopo:**
+
 - Módulo `tasks` (routes/controller/service/repository).
 - `GET /tasks`, `POST /tasks`, `GET /tasks/:id`, `PUT/PATCH /tasks/:id`, `DELETE /tasks/:id`.
 - `PATCH /tasks/reorder` com os IDs completos na nova ordem.
@@ -170,6 +183,7 @@ Status possíveis: `Concluída`, `Pendente`.
 - Testes TDD para regras de service.
 
 **Critérios de aceite:**
+
 - [ ] CRUD completo funciona para o usuário autenticado.
 - [ ] Tarefa de outro usuário retorna 404.
 - [ ] Reordenação valida os IDs e persiste posições 0..N-1.
@@ -186,12 +200,14 @@ Status possíveis: `Concluída`, `Pendente`.
 **Objetivo:** app React/Tailwind pronto com layout base.
 
 **Escopo:**
+
 - `apps/web` com Vite + React + TS + Tailwind.
 - Estrutura em camadas (`app/`, `pages/`, `features/`, `components/`, `services/`, `storage/`, `lib/`, `styles/`).
 - Shell da tela principal pt-BR (header, timer, tarefas/configurações) mobile-first.
 - Cliente `fetch` base em `services/api/client.ts` e `VITE_API_URL`.
 
 **Critérios de aceite:**
+
 - [ ] `pnpm --filter web dev` roda e exibe a UI base.
 - [ ] Layout responsivo mobile-first (funciona em 360px e desktop).
 - [ ] `pnpm --filter web typecheck` e `build` passam.
@@ -206,6 +222,7 @@ Status possíveis: `Concluída`, `Pendente`.
 **Objetivo:** timer completo no estilo Pomofocus.
 
 **Escopo:**
+
 - Modos foco/pausa curta/pausa longa, contagem regressiva, start/pause/reset/skip.
 - Configurações do timer (durações, intervalo de pausa longa, auto-start).
 - Tarefa ativa exibida no timer; incremento de pomodoro concluído ao finalizar foco.
@@ -213,6 +230,7 @@ Status possíveis: `Concluída`, `Pendente`.
 - Estado em memória + estado mínimo/preferências persistidos em `localStorage` (visitante).
 
 **Critérios de aceite:**
+
 - [ ] Troca de modo e contagem funcionam corretamente.
 - [ ] Auto-start respeita a configuração.
 - [ ] Pausa longa ocorre conforme o intervalo configurado.
@@ -229,12 +247,14 @@ Status possíveis: `Concluída`, `Pendente`.
 **Objetivo:** CRUD de tarefas e configurações no modo visitante.
 
 **Escopo:**
+
 - Lista de tarefas: criar, editar, excluir, marcar concluída, selecionar ativa, reordenar e estimativa/concluídos.
 - Formulário de configurações com `react-hook-form` + `zodResolver`.
 - Persistência em `localStorage` versionado com as chaves de `docs/data-model.md`.
 - Interface de store desacoplada, preparada para o provider autenticado.
 
 **Critérios de aceite:**
+
 - [ ] CRUD de tarefas funciona no visitante e persiste após reload.
 - [ ] Configurações validam com Zod e persistem após reload.
 - [ ] Nenhuma requisição de tasks/settings é enviada ao backend no modo visitante.
@@ -250,6 +270,7 @@ Status possíveis: `Concluída`, `Pendente`.
 **Objetivo:** login/registro e sincronização dos dados locais para a conta.
 
 **Escopo:**
+
 - Telas/modais de login e registro (RHF + Zod).
 - Armazenamento do token (7 dias) e sessão via `GET /auth/me`.
 - Provider autenticado para tasks/settings via API (`fetch`).
@@ -257,6 +278,7 @@ Status possíveis: `Concluída`, `Pendente`.
 - Logout limpa a sessão local (não apaga dados do servidor).
 
 **Critérios de aceite:**
+
 - [ ] Registro/login autenticam usando apenas `{ accessToken }`; dados do usuário vêm de `GET /auth/me`.
 - [ ] Com dados guest no `localStorage`, login/registro migra configurações (`PUT /settings`) e importa tarefas via `POST /tasks/import` quando a conta não tem tarefas.
 - [ ] Após migração bem-sucedida, chaves guest são limpas e a UI passa a usar a API.
@@ -273,12 +295,14 @@ Status possíveis: `Concluída`, `Pendente`.
 **Objetivo:** estabilizar e alinhar docs ao implementado.
 
 **Escopo:**
+
 - Ajustes de UX (loading/erro/vazio), acessibilidade básica e responsividade.
 - Revisão de sons/notificações e edge cases do timer (aba em background, troca de modo).
 - Atualizar `docs/api.md`, `docs/regras-de-negocio.md`, `docs/architecture.md`, `docs/tarefas.md` e `README.md` com diferenças da implementação.
 - Conferência final de comandos no `AGENTS.md`.
 
 **Critérios de aceite:**
+
 - [ ] `pnpm -r lint`, `pnpm -r typecheck`, `pnpm -r test` e `pnpm -r build` passam.
 - [ ] Fluxo visitante: criar tarefa/configurar timer/recarregar mantém dados locais.
 - [ ] Fluxo autenticado: dados persistem no banco e recarregam em nova sessão.

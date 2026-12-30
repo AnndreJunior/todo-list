@@ -11,7 +11,7 @@ Aplicação de lista de tarefas com timer Pomodoro inspirado no Pomofocus. Usuá
 
 ## Status
 
-Repositório em fase inicial de documentação. O código será adicionado nas próximas tarefas (bootstrap do monorepo, API e web). Os comandos de execução abaixo são previstos.
+Bootstrap do monorepo e toolchain concluído (Tarefa 2). Os apps `api` e `web` ainda são placeholders mínimos; API, web e migrations serão adicionados nas próximas tarefas.
 
 ## Como executar
 
