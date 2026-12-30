@@ -1,0 +1,48 @@
+# AGENTS.md
+
+## Projeto
+Todo list com timer Pomodoro inspirado no Pomofocus. Visitantes usam apenas `localStorage`; usuários autenticados persistem tarefas e configurações no PostgreSQL e migram os dados locais no login/registro.
+Ainda não há código de aplicação: o repositório está na etapa de documentação inicial. Fonte de verdade em `docs/`: `docs/architecture.md`, `docs/regras-de-negocio.md`, `docs/data-model.md`, `docs/code-style.md`, `docs/api.md`. Visão geral em `README.md`.
+
+## Comandos
+Ainda não existem `package.json` nem scripts. Os comandos abaixo são **previstos** e devem ser criados nas tarefas de bootstrap (monorepo, API e web). Não assuma que já funcionam.
+- Instalar: `pnpm install` (previsto)
+- Dev: `pnpm dev` (previsto)
+- Build: `pnpm -r build` (previsto)
+- Lint: `pnpm -r lint` (previsto)
+- Formatação: `pnpm format` (previsto — executar após criar/editar arquivos quando existir)
+- Typecheck: `pnpm -r typecheck` (previsto)
+- Testes: `pnpm -r test` (previsto; filtrar por workspace com `pnpm --filter <app> test`)
+- Banco local: `docker compose up -d` (previsto)
+- Migrations da API: `pnpm --filter api db:generate`, `pnpm --filter api db:migrate`, `pnpm --filter api db:studio` (previstos)
+- Skills do Drizzle: `pnpm exec drizzle-kit skills` (executar na tarefa de bootstrap do monorepo)
+
+## Idioma e commits
+- Documentação, UI, mensagens de erro e commits/PRs em pt-BR.
+- Identificadores de código (variáveis, funções, tipos, arquivos) em inglês.
+- Conventional Commits em pt-BR: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.
+- Commits são permitidos diretamente, sem pedir revisão prévia.
+- Não commitar arquivos fora do escopo da tarefa; nunca commitar `.env`, credenciais, `node_modules` ou artefatos de build.
+
+## Git e PR
+- Uma branch por tarefa: `feat/<slug>` ou `fix/<slug>`.
+- Ao concluir a tarefa: rodar as verificações aplicáveis, commitar, fazer push e **abrir a PR automaticamente** com GitHub CLI (`gh pr create`).
+- O corpo da PR deve conter contexto, o que foi feito, como testar, verificações e observações (modelo da skill `fluxo-pr`).
+- **Merge na `main` somente com autorização explícita do usuário.** Nunca fazer merge por conta própria.
+- Se `gh` não estiver autenticado ou o remoto não existir, avisar e parar.
+
+## Convenções críticas
+- Ler `docs/` antes de implementar e atualizar o documento dono quando uma regra, endpoint ou decisão mudar; não duplicar conteúdo entre docs.
+- Arquitetura em camadas: na API, `routes -> controller -> service -> repository`; regra de negócio fica em `service` e acesso a banco apenas em `repository`.
+- Validação com Zod nas bordas; schemas/tipos compartilhados em `packages/schemas` (`@todo/schemas`).
+- Front consome a API com `fetch` nativo (sem axios), centralizado em `services/api`; formulários usam `react-hook-form` + `zodResolver`.
+- Visitante nunca chama endpoints de tasks/settings; persiste somente em `localStorage` versionado.
+- Migração `localStorage -> banco` no login/registro segue `docs/regras-de-negocio.md`; não limpar dados locais em falha parcial.
+- Erros de negócio na API via `AppError`; resposta de erro padronizada em `docs/api.md`.
+- TDD estrito para domínio/services da API; nas demais camadas, implementar primeiro e testar depois.
+- UI em pt-BR e mobile-first.
+
+## Armadilhas
+- O repositório ainda não possui código nem scripts npm; não citar/executar comandos como existentes antes de criá-los.
+- `pnpm exec drizzle-kit skills` altera arquivos de skills do projeto; executar na tarefa de bootstrap e commitar o resultado.
+- Migrations geradas pelo Drizzle Kit não devem ser editadas manualmente.
