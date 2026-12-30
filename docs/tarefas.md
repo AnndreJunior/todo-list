@@ -12,7 +12,7 @@ Status possíveis: `Concluída`, `Pendente`.
 | 2   | Bootstrap do monorepo e toolchain                               | `feat/monorepo-bootstrap`       | 1            | Concluída |
 | 3   | Pacotes compartilhados (`tsconfig` e `schemas`)                 | `feat/shared-packages`          | 2            | Concluída |
 | 4   | API bootstrap, DB e infraestrutura                              | `feat/api-bootstrap-db`         | 2, 3         | Pendente  |
-| 5   | Web bootstrap: estrutura React, estilos base e home placeholder | `feat/web-bootstrap`            | 2, 3         | Pendente  |
+| 5   | Web bootstrap: estrutura React, estilos base e home placeholder | `feat/web-bootstrap`            | 2, 3         | Concluída |
 | 6   | Autenticação fullstack                                          | `feat/auth-fullstack`           | 4, 5         | Pendente  |
 | 7   | Configurações e Timer fullstack                                 | `feat/settings-timer-fullstack` | 6            | Pendente  |
 | 8   | Tarefas e migração fullstack                                    | `feat/tasks-fullstack`          | 6, 7         | Pendente  |
@@ -117,7 +117,7 @@ Status possíveis: `Concluída`, `Pendente`.
 
 ## Tarefa 5 — Web bootstrap: estrutura React, estilos base e home placeholder
 
-**Status:** Pendente
+**Status:** Concluída
 **Branch:** `feat/web-bootstrap`
 **Dependências:** Tarefas 2 e 3
 
@@ -133,12 +133,12 @@ Status possíveis: `Concluída`, `Pendente`.
 
 **Critérios de aceite:**
 
-- [ ] `pnpm --filter web dev` sobe e exibe a home placeholder.
-- [ ] Estrutura de pastas criada e alinhada a `docs/architecture.md`.
-- [ ] Tokens de cores, tipografia e estilos globais aplicados e Tailwind configurado.
-- [ ] Layout mobile-first funcional em 360px e desktop.
-- [ ] `pnpm --filter web lint`, `typecheck` e `build` passam.
-- [ ] Nenhuma chamada à API e nenhuma implementação de timer, tarefas ou auth.
+- [x] `pnpm --filter web dev` sobe e exibe a home placeholder.
+- [x] Estrutura de pastas criada e alinhada a `docs/architecture.md`.
+- [x] Tokens de cores, tipografia e estilos globais aplicados e Tailwind configurado.
+- [x] Layout mobile-first funcional em 360px e desktop.
+- [x] `pnpm --filter web lint`, `typecheck` e `build` passam.
+- [x] Nenhuma chamada à API e nenhuma implementação de timer, tarefas ou auth.
 
 ## Tarefa 6 — Autenticação fullstack
 

@@ -3,14 +3,14 @@
 ## Projeto
 
 Todo list com timer Pomodoro inspirado no Pomofocus. Visitantes usam apenas `localStorage`; usuários autenticados persistem tarefas e configurações no PostgreSQL e migram os dados locais no login/registro.
-O workspace foi bootstrapado na Tarefa 2 com apps/pacotes mínimos para validar o toolchain; a API é bootstrapada na Tarefa 4, o frontend na Tarefa 5 e as features são implementadas em tarefas fullstack (Tarefas 6–8). Fonte de verdade em `docs/`: `docs/architecture.md`, `docs/regras-de-negocio.md`, `docs/data-model.md`, `docs/code-style.md`, `docs/api.md`, `docs/tarefas.md`. Visão geral em `README.md`.
+O workspace foi bootstrapado na Tarefa 2 com apps/pacotes mínimos para validar o toolchain; o frontend (React + Vite + Tailwind) foi bootstrapado na Tarefa 5, a API é bootstrapada na Tarefa 4 e as features são implementadas em tarefas fullstack (Tarefas 6–8). Fonte de verdade em `docs/`: `docs/architecture.md`, `docs/regras-de-negocio.md`, `docs/data-model.md`, `docs/code-style.md`, `docs/api.md`, `docs/tarefas.md`. Visão geral em `README.md`.
 
 ## Comandos
 
 Disponíveis após o bootstrap do workspace (Tarefa 2); scripts específicos de API/web/banco serão completados nas tarefas seguintes.
 
 - Instalar: `pnpm install`
-- Dev: `pnpm dev` (placeholders até as tarefas de API e web)
+- Dev: `pnpm dev` (web em Vite; API placeholder até a Tarefa 4)
 - Build: `pnpm -r build`
 - Lint: `pnpm -r lint`
 - Formatação: `pnpm format` (executar após criar/editar arquivos)
@@ -50,6 +50,6 @@ Disponíveis após o bootstrap do workspace (Tarefa 2); scripts específicos de 
 
 ## Armadilhas
 
-- `apps/api` e `apps/web` são placeholders mínimos da Tarefa 2 até seus bootstraps (Tarefas 4 e 5); as features entram nas tarefas fullstack seguintes.
+- `apps/api` é placeholder mínimo da Tarefa 2 até o bootstrap da Tarefa 4; `apps/web` já tem bootstrap React/Vite/Tailwind (Tarefa 5), mas ainda sem features (timer, tarefas, auth), que entram nas tarefas fullstack seguintes.
 - `pnpm exec drizzle-kit skills` altera arquivos de skills do projeto; executar quando atualizar o Drizzle Kit e commitar o resultado.
 - Migrations geradas pelo Drizzle Kit não devem ser editadas manualmente.
