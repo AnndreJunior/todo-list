@@ -37,8 +37,8 @@
 
 - Cadastro: nome obrigatório, e-mail normalizado (trim + minúsculas) e único, senha mínima de 8 caracteres.
 - Senha armazenada apenas como hash; nunca retornada pela API.
-- Cadastro bem-sucedido cria as configurações padrão do usuário e retorna token + usuário.
-- Login válido retorna token JWT de acesso com expiração de **7 dias**, sem refresh token.
+- Cadastro bem-sucedido cria as configurações padrão do usuário e retorna apenas o token de acesso (`{ accessToken }`); os dados do usuário são obtidos em `GET /auth/me`.
+- Login válido retorna apenas o token JWT de acesso (`{ accessToken }`) com expiração de **7 dias**, sem refresh token; os dados do usuário são obtidos em `GET /auth/me`.
 - Login inválido (e-mail inexistente ou senha incorreta) retorna 401 com mensagem genérica (`Credenciais inválidas`), sem revelar qual campo falhou.
 - Rotas protegidas exigem `Authorization: Bearer <token>`; token ausente, inválido ou expirado retorna 401.
 - `POST /auth/logout` retorna 204; não há lista de revogação no servidor — o front descarta o token. Um token já emitido permanece válido até expirar.

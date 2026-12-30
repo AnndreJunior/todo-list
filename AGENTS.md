@@ -2,7 +2,7 @@
 
 ## Projeto
 Todo list com timer Pomodoro inspirado no Pomofocus. Visitantes usam apenas `localStorage`; usuários autenticados persistem tarefas e configurações no PostgreSQL e migram os dados locais no login/registro.
-Ainda não há código de aplicação: o repositório está na etapa de documentação inicial. Fonte de verdade em `docs/`: `docs/architecture.md`, `docs/regras-de-negocio.md`, `docs/data-model.md`, `docs/code-style.md`, `docs/api.md`. Visão geral em `README.md`.
+Ainda não há código de aplicação: o repositório está na etapa de documentação inicial. Fonte de verdade em `docs/`: `docs/architecture.md`, `docs/regras-de-negocio.md`, `docs/data-model.md`, `docs/code-style.md`, `docs/api.md`, `docs/tarefas.md`. Visão geral em `README.md`.
 
 ## Comandos
 Ainda não existem `package.json` nem scripts. Os comandos abaixo são **previstos** e devem ser criados nas tarefas de bootstrap (monorepo, API e web). Não assuma que já funcionam.

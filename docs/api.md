@@ -88,16 +88,11 @@ curl "$API_URL/health"
 
 ```json
 {
-  "accessToken": "<jwt>",
-  "user": {
-    "id": "uuid",
-    "name": "Ana Silva",
-    "email": "ana@example.com",
-    "createdAt": "2026-01-01T12:00:00.000Z"
-  }
+  "accessToken": "<jwt>"
 }
 ```
 
+- Retorna apenas o token de acesso; os dados do usuário devem ser obtidos em `GET /auth/me`.
 - `400 VALIDATION_ERROR`; `409 CONFLICT` (e-mail já cadastrado).
 - Cria as configurações padrão do usuário.
 - Exemplo:
@@ -120,7 +115,7 @@ curl -X POST "$API_URL/auth/register" \
 }
 ```
 
-- `200`: mesmo formato do cadastro (`{ accessToken, user }`).
+- `200`: mesmo formato do cadastro — apenas `{ "accessToken": "<jwt>" }`. Os dados do usuário são obtidos em `GET /auth/me`.
 - `401 UNAUTHORIZED` com mensagem genérica (`Credenciais inválidas`).
 - Exemplo:
 
@@ -133,6 +128,7 @@ curl -X POST "$API_URL/auth/login" \
 ### `GET /auth/me`
 
 - Protegida (Bearer).
+- Único endpoint que retorna os dados do usuário autenticado.
 - `200`:
 
 ```json

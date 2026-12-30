@@ -38,6 +38,7 @@ A UI ficará disponível no endereço informado pelo Vite e a API conforme `VITE
 - [Regras de negócio](docs/regras-de-negocio.md)
 - [Estilo de código](docs/code-style.md)
 - [API](docs/api.md)
+- [Divisão de tarefas](docs/tarefas.md)
 
 ## Idioma
 
