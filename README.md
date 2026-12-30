@@ -11,7 +11,7 @@ Aplicação de lista de tarefas com timer Pomodoro inspirado no Pomofocus. Usuá
 
 ## Status
 
-Tarefas 1–3 concluídas (documentação base, bootstrap do monorepo e pacotes compartilhados). Em seguida vêm o bootstrap da API/banco (Tarefa 4), o bootstrap do frontend (Tarefa 5) e as features fullstack (Tarefas 6–8); os apps `api` e `web` ainda são placeholders mínimos.
+Tarefas 1–4 concluídas: documentação base, bootstrap do monorepo, pacotes compartilhados e infraestrutura da API com PostgreSQL/Drizzle, Swagger e `GET /health`. A Tarefa 5 (bootstrap do frontend) vem a seguir; autenticação, configurações, timer e tarefas serão implementados nas Tarefas 6–8.
 
 ## Como executar
 
